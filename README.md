@@ -24,6 +24,19 @@
 - 面向人类和 agent 的安装文档
 - GitHub Actions 工作流
 
+## 默认模式
+
+从 `v0.1.2` 开始，默认采用**轻量汉化模式**，目标是“尽量保留可见中文，同时减少卡顿感”。
+
+轻量模式默认会：
+
+- 保留静态汉化和大部分安全的运行时中文覆盖
+- 保留设置页、Marketplace 壳层、常用窗口的本地汉化
+- 关闭 Marketplace 第三方描述的在线自动翻译
+- 取消持续性的定时全局扫描，改成有限次数的补扫
+
+如果你更在意流畅度，这就是推荐模式。
+
 ## 仓库不包含什么
 
 - Cursor 原始安装文件
@@ -56,6 +69,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\uninstall.ps1
 - `node scripts/cursor-zh-tool.js ensure`
 - `node scripts/cursor-zh-tool.js verify`
 - `node scripts/cursor-zh-tool.js start`
+
+`start` 现在默认启动的就是轻量汉化模式。
 
 ## 效果截图
 

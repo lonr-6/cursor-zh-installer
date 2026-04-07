@@ -1,6 +1,6 @@
 {
   "name": "cursor-zh-installer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Third-party Windows Cursor Chinese enhancement toolkit with agent-friendly installation flows.",
   "license": "MIT",

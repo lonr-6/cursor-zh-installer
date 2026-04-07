@@ -19,6 +19,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 - 查找 Cursor 安装目录
 - 检查官方中文语言包
 - 生成汉化产物
+- 默认启用轻量汉化模式
 - 修补启动入口
 - 生成桌面快捷方式
 - 在仓库根目录生成 `.cmd` 启动脚本
@@ -43,6 +44,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\doctor.ps1
 
 - 桌面上的 `Cursor 中文版.lnk`
 - 仓库根目录的 `start-cursor-zh.cmd`
+
+这两个入口现在默认都是轻量汉化模式，优先保证流畅度。
 
 ## 卸载
 

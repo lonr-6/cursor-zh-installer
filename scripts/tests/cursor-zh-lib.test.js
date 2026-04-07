@@ -98,8 +98,10 @@ test('buildTranslatedWorkbenchBundle prepends runtime translator code and runtim
       version: '3.0.12',
       distro: 'abc123',
       runtimeConfig: {
+        mode: 'balanced',
+        rescanDelaysMs: [600, 1800],
         marketplaceRemoteTranslation: {
-          enabled: true,
+          enabled: false,
           storageKey: 'cursor-zh-marketplace-cache-v1',
         },
       },
@@ -112,7 +114,30 @@ test('buildTranslatedWorkbenchBundle prepends runtime translator code and runtim
   assert.match(bundle, /cursor-zh-marketplace-cache-v1/);
   assert.match(bundle, /__cursorZhTranslateMarketplacePlugins/);
   assert.match(bundle, /__cursorZhTranslateMarketplaceResponse/);
+  assert.match(bundle, /mode":"balanced"/);
+  assert.match(bundle, /rescanDelaysMs/);
   assert.match(bundle, /console\.log\("workbench"\);/);
+});
+
+test('buildTranslatedWorkbenchBundle uses lightweight rescans instead of interval polling', () => {
+  const bundle = buildTranslatedWorkbenchBundle({
+    workbenchSource: 'console.log("workbench");',
+    mappings: [],
+    metadata: {
+      runtimeConfig: {
+        mode: 'balanced',
+        rescanDelaysMs: [600, 1800],
+        marketplaceRemoteTranslation: {
+          enabled: false,
+          storageKey: 'cursor-zh-marketplace-cache-v1',
+        },
+      },
+    },
+  });
+
+  assert.doesNotMatch(bundle, /setInterval\(periodicScan, 2000\)/);
+  assert.match(bundle, /setTimeout\(\(\) => periodicScan\(\), delay\)/);
+  assert.match(bundle, /Array\.isArray\(translationMetadata\.runtimeConfig\.rescanDelaysMs\)/);
 });
 
 test('buildTranslatedWorkbenchBundle rewrites safe exact string literals in source', () => {

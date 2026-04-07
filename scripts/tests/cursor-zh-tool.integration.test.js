@@ -322,7 +322,11 @@ test('apply then verify succeeds against an isolated fixture install', () => {
   assert.match(translatedWorkbenchText, /marketplaceRemoteTranslation/);
   assert.match(translatedWorkbenchText, /cursor-zh-marketplace-cache-v1/);
   assert.match(translatedWorkbenchText, /cursor-zh:\/\/translate\?q=/);
-  assert.match(translatedWorkbenchText, /debugDiagnostics/);
+  assert.match(translatedWorkbenchText, /"enabled":false/);
+  assert.match(translatedWorkbenchText, /"mode":"balanced"/);
+  assert.match(translatedWorkbenchText, /rescanDelaysMs/);
+  assert.match(translatedWorkbenchText, /setTimeout\(\(\) => periodicScan\(\), delay\)/);
+  assert.doesNotMatch(translatedWorkbenchText, /setInterval\(periodicScan, 2000\)/);
   assert.match(translatedWorkbenchText, /attachShadow/);
   assert.match(translatedWorkbenchText, /observeExistingShadowRoots/);
   assert.match(translatedWorkbenchText, /bindFrame/);

@@ -1105,11 +1105,13 @@ function loadMergedMappings(context, options = {}) {
 
 function buildRuntimeConfig(mappingInfo) {
   return {
+    mode: 'balanced',
+    rescanDelaysMs: [600, 1800],
     marketplaceRemoteTranslation: {
-      enabled: true,
+      enabled: false,
       endpoint: 'cursor-zh://translate?q=',
       storageKey: 'cursor-zh-marketplace-cache-v1',
-      debugDiagnostics: true,
+      debugDiagnostics: false,
       descriptionSelectors: [
         '.ui-plugin-item__subtitle',
         '.ui-add-plugin-modal__content-header-description',
@@ -1184,8 +1186,11 @@ function buildDynamicCoverage(context, mappings, targets) {
 }
 
 function buildMarketplaceRemoteTranslationReport(mappingInfo) {
-  const runtimeConfig = buildRuntimeConfig(mappingInfo).marketplaceRemoteTranslation;
+  const fullRuntimeConfig = buildRuntimeConfig(mappingInfo);
+  const runtimeConfig = fullRuntimeConfig.marketplaceRemoteTranslation;
   return {
+    mode: fullRuntimeConfig.mode,
+    rescanDelaysMs: fullRuntimeConfig.rescanDelaysMs,
     enabled: Boolean(runtimeConfig.enabled),
     endpoint: runtimeConfig.endpoint,
     storageKey: runtimeConfig.storageKey,
@@ -1387,10 +1392,6 @@ function verifyState(context, installMetadata, languagePack) {
     warnings.push('仍有动态规则未命中当前 bundle。');
   }
 
-  if (!marketplaceRemoteTranslation.enabled) {
-    warnings.push('Marketplace 远端描述自动翻译未启用。');
-  }
-
   return {
     issues,
     info,
@@ -1418,6 +1419,8 @@ function printDynamicCoverage(coverage) {
 
 function printMarketplaceRemoteTranslation(report) {
   console.log('\n[Marketplace 远端翻译]');
+  console.log(`  - 运行模式: ${report.mode}`);
+  console.log(`  - 补扫延迟: ${Array.isArray(report.rescanDelaysMs) ? report.rescanDelaysMs.join(', ') : 'none'}`);
   console.log(`  - 已启用: ${report.enabled ? '是' : '否'}`);
   console.log(`  - 描述选择器: ${report.descriptionSelectorCount}`);
   console.log(`  - 名称保护选择器: ${report.nameSelectorCount}`);

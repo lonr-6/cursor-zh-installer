@@ -43,7 +43,24 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1 -InstallDir "你�
 
 这类默认不强翻。
 
-## 5. 想完全回退
+另外，从 `v0.1.2` 开始默认是轻量汉化模式，Marketplace 第三方描述不再默认做在线翻译，目的是减少卡顿。
+
+## 5. 感觉滚动或切页有点卡
+
+先执行：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\doctor.ps1
+```
+
+确认输出里的：
+
+- `运行模式` 是 `balanced`
+- `已启用` 是 `否`
+
+这表示当前已经是默认轻量模式。
+
+## 6. 想完全回退
 
 执行：
 
