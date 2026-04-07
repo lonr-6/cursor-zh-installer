@@ -1,0 +1,1482 @@
+[
+  {
+    "originalText": "Back",
+    "changeText": "返回",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "General",
+    "changeText": "常规",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Appearance",
+    "changeText": "外观",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Plan & Usage",
+    "changeText": "套餐与用量",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Agents",
+    "changeText": "智能体",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Models",
+    "changeText": "模型",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Cloud Agents",
+    "changeText": "云端智能体",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Plugins",
+    "changeText": "插件",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Plugin MCP Servers",
+    "changeText": "插件 MCP 服务器",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Rules, Skills, Subagents",
+    "changeText": "规则、技能、子智能体",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Rules, Subagents, Commands",
+    "changeText": "规则、子智能体、命令",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Rules & Commands",
+    "changeText": "规则与命令",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Skills",
+    "changeText": "技能",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Loading Skills...",
+    "changeText": "正在加载技能...",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Loading skills...",
+    "changeText": "正在加载技能...",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Could Not Load Skills",
+    "changeText": "无法加载技能",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No Skills Yet",
+    "changeText": "暂无技能",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No skills available",
+    "changeText": "暂无可用技能",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Delete Skill",
+    "changeText": "删除技能",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Add skills, MCPs and more",
+    "changeText": "添加技能、MCP 等",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Tools & MCPs",
+    "changeText": "工具与 MCP",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "MCPs",
+    "changeText": "MCP",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "MCP Servers",
+    "changeText": "MCP 服务器",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No MCP servers",
+    "changeText": "暂无 MCP 服务器",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Connect",
+    "changeText": "连接",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No servers match your search",
+    "changeText": "没有服务器匹配你的搜索",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No MCP servers available",
+    "changeText": "暂无可用 MCP 服务器",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Open MCP Settings",
+    "changeText": "打开 MCP 设置",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "New MCP Configuration",
+    "changeText": "新建 MCP 配置",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Creates a new MCP configuration with example servers",
+    "changeText": "使用示例服务器创建新的 MCP 配置",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Installed MCP Servers",
+    "changeText": "已安装的 MCP 服务器",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No MCP Tools",
+    "changeText": "暂无 MCP 工具",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Cloud MCP Servers",
+    "changeText": "云端 MCP 服务器",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Sign In to View Cloud MCP Servers",
+    "changeText": "登录以查看云端 MCP 服务器",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Could Not Load Cloud MCP Servers",
+    "changeText": "无法加载云端 MCP 服务器",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "User MCP Servers",
+    "changeText": "用户 MCP 服务器",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No User MCP Servers",
+    "changeText": "暂无用户 MCP 服务器",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Team MCP Servers",
+    "changeText": "团队 MCP 服务器",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No Team MCP Servers",
+    "changeText": "暂无团队 MCP 服务器",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Could Not Load Workspace MCP Servers",
+    "changeText": "无法加载工作区 MCP 服务器",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No User MCP Tools",
+    "changeText": "暂无用户 MCP 工具",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Team",
+    "changeText": "团队",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "User",
+    "changeText": "用户",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Workspace",
+    "changeText": "工作区",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Extensions",
+    "changeText": "扩展",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Errored",
+    "changeText": "出错",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Remove local plugin",
+    "changeText": "移除本地插件",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Plugins give your agents important context",
+    "changeText": "插件能为你的智能体提供重要上下文",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Provide domain-specific knowledge and workflows for the agent",
+    "changeText": "为智能体提供特定领域的知识和工作流",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Include third-party Plugins, Skills, and other configs",
+    "changeText": "包含第三方插件、技能和其他配置",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Automatically import agent configs from other tools",
+    "changeText": "自动从其他工具导入智能体配置",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Loading plugins...",
+    "changeText": "正在加载插件...",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Add Plugin",
+    "changeText": "添加插件",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Remove Plugin",
+    "changeText": "移除插件",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Search the marketplace",
+    "changeText": "搜索市场",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No result",
+    "changeText": "无结果",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Try changing your search query",
+    "changeText": "试试更换搜索关键词",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Import Marketplace...",
+    "changeText": "导入市场...",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Browse Marketplace",
+    "changeText": "浏览市场",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Manage plugins",
+    "changeText": "管理插件",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Featured",
+    "changeText": "精选",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Infrastructure",
+    "changeText": "基础设施",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Data & Analytics",
+    "changeText": "数据与分析",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Productivity",
+    "changeText": "效率工具",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Payments",
+    "changeText": "支付",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Agent Orchestration",
+    "changeText": "智能体编排",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "All Plugins",
+    "changeText": "全部插件",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Documentation",
+    "changeText": "文档",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Added",
+    "changeText": "已添加",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Add",
+    "changeText": "添加",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Start Building",
+    "changeText": "开始构建",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Continue",
+    "changeText": "继续",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Skip",
+    "changeText": "跳过",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Add agents, context, tools",
+    "changeText": "添加智能体、上下文和工具",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Add agents, context, tools...",
+    "changeText": "添加智能体、上下文和工具...",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Image",
+    "changeText": "图片",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Loading...",
+    "changeText": "正在加载...",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No results found",
+    "changeText": "未找到结果",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Hooks",
+    "changeText": "钩子",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Indexing",
+    "changeText": "索引",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Indexing & Docs",
+    "changeText": "索引与文档",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Automations",
+    "changeText": "自动化",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Beta",
+    "changeText": "测试版",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Network",
+    "changeText": "网络",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Cursor Account",
+    "changeText": "Cursor 账户",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Manage your account and billing",
+    "changeText": "管理你的账户和计费",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Notifications",
+    "changeText": "通知",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "System Notifications",
+    "changeText": "系统通知",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Show system notifications when Agent completes or needs attention",
+    "changeText": "在智能体完成任务或需要你处理时显示系统通知",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Warning Notifications",
+    "changeText": "警告通知",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Show warning-level in-app toasts",
+    "changeText": "显示应用内警告级提示",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "System Tray Icon",
+    "changeText": "系统托盘图标",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Show Cursor in system tray",
+    "changeText": "在系统托盘中显示 Cursor",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Menu Bar Icon",
+    "changeText": "菜单栏图标",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Show Cursor in menu bar",
+    "changeText": "在菜单栏中显示 Cursor",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Privacy",
+    "changeText": "隐私",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Hide Email Address",
+    "changeText": "隐藏邮箱地址",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Partially mask your email address in the Cursor user interface",
+    "changeText": "在 Cursor 界面中部分隐藏你的邮箱地址",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Data Sharing Enabled",
+    "changeText": "已启用数据共享",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Share Data",
+    "changeText": "共享数据",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Improve Cursor for everyone",
+    "changeText": "帮助改进 Cursor",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Your codebase, prompts, edits and other usage data will be stored and trained on by Cursor to improve the product.",
+    "changeText": "你的代码库、提示词、编辑内容和其他使用数据会被 Cursor 存储并用于训练，以改进产品。",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Your prompts, edits and other usage data will be stored and trained on by Cursor to improve the product.",
+    "changeText": "你的提示词、编辑内容和其他使用数据会被 Cursor 存储并用于训练，以改进产品。",
+    "searchType": "exact"
+  },
+  {
+    "originalText": ". Prompts and limited telemetry may also be shared with model providers when you explicitly select their models",
+    "changeText": "。当你明确选择某个模型时，提示词和少量遥测数据也可能会共享给对应的模型提供方",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Controlled by Admin, cannot change",
+    "changeText": "由管理员控制，无法更改",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Privacy Mode",
+    "changeText": "隐私模式",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No training. Code may be stored for Background Agent and other features.",
+    "changeText": "不用于训练。代码可能会因后台 Agent 和其他功能而被存储。",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Data Sharing is paused for your first day of usage.",
+    "changeText": "数据共享在你使用的第一天会暂停。",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Sharing will activate in",
+    "changeText": "共享将在",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "hour",
+    "changeText": "小时",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Share Now",
+    "changeText": "立即共享",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Switch to Privacy Mode",
+    "changeText": "切换到隐私模式",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Privacy Mode (Legacy)",
+    "changeText": "隐私模式（旧版）",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No training and no storage. Background Agent and other features that require code storage will be disabled.",
+    "changeText": "不训练也不存储。后台 Agent 和其他需要存储代码的功能将被禁用。",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Theme",
+    "changeText": "主题",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Choose between light, dark, or high contrast themes",
+    "changeText": "在浅色、深色和高对比主题之间选择",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Colors",
+    "changeText": "颜色",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Reduce Transparency",
+    "changeText": "减少透明效果",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Replace translucent surfaces with opaque backgrounds",
+    "changeText": "用不透明背景替代半透明界面",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Typography",
+    "changeText": "字体排版",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Light Theme",
+    "changeText": "浅色主题",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Dark Theme",
+    "changeText": "深色主题",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "System Theme",
+    "changeText": "跟随系统主题",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "UI Font Size",
+    "changeText": "界面字体大小",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Font size for the Cursor user interface",
+    "changeText": "Cursor 界面的字体大小",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Code Font Size",
+    "changeText": "代码字体大小",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Font size for code editors and diffs",
+    "changeText": "代码编辑器和差异视图的字体大小",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "UI Font Family",
+    "changeText": "界面字体",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Override the Cursor user interface typeface",
+    "changeText": "覆盖 Cursor 界面字体",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "System font",
+    "changeText": "系统字体",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Code Font Family",
+    "changeText": "代码字体",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Override the font for code editors and diffs",
+    "changeText": "覆盖代码编辑器和差异视图字体",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "System monospace",
+    "changeText": "系统等宽字体",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Max Tab Count",
+    "changeText": "最大标签页数量",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Limit how many chat tabs can be open at once",
+    "changeText": "限制可同时打开的对话标签页数量",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Usage Summary",
+    "changeText": "用量摘要",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "When to show the usage summary at the bottom of the chat pane",
+    "changeText": "何时在对话面板底部显示用量摘要",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Toolbar on Selection",
+    "changeText": "选中时显示工具栏",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Show Add to Chat & Quick Edit buttons when selecting code",
+    "changeText": "选中代码时显示“添加到对话”和“快速编辑”按钮",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Themed Diff Backgrounds",
+    "changeText": "主题化差异背景",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Use themed background colors for inline code diffs",
+    "changeText": "为行内代码差异使用主题背景色",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Auto-hide editor when empty",
+    "changeText": "编辑器为空时自动隐藏",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "When all editors are closed, hide the editor area and maximize chat",
+    "changeText": "关闭所有编辑器后，隐藏编辑器区域并最大化对话区",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Open chat as editor tabs",
+    "changeText": "将对话作为编辑器标签页打开",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Browser Tab",
+    "changeText": "浏览器标签页",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Show Localhost Links in Browser",
+    "changeText": "在浏览器中显示 Localhost 链接",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Automatically open localhost links in the Browser Tab",
+    "changeText": "自动在浏览器标签页中打开 localhost 链接",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Changes Sidebar",
+    "changeText": "变更侧边栏",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Show Sidebar",
+    "changeText": "显示侧边栏",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Customize Sidebar",
+    "changeText": "自定义侧边栏",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Hide Sidebar",
+    "changeText": "隐藏侧边栏",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Resize sidebar",
+    "changeText": "调整侧边栏大小",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Resize changes sidebar",
+    "changeText": "调整变更侧边栏大小",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Agent Layout",
+    "changeText": "智能体布局",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Focus on Agent chats",
+    "changeText": "聚焦智能体对话",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Chat Messages",
+    "changeText": "对话消息",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "New Chat",
+    "changeText": "新建对话",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Start New Chat",
+    "changeText": "开始新对话",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Replace Chat",
+    "changeText": "替换对话",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Past Chats",
+    "changeText": "历史对话",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Send to Chat",
+    "changeText": "发送到对话",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Add to Chat",
+    "changeText": "添加到对话",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Fork Chat",
+    "changeText": "分叉对话",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Open in New Tab",
+    "changeText": "在新标签页中打开",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Delete chat",
+    "changeText": "删除对话",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Rename Chat",
+    "changeText": "重命名对话",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Close Chat",
+    "changeText": "关闭对话",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Close Other Chats",
+    "changeText": "关闭其他对话",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Archive Prior Chats",
+    "changeText": "归档旧对话",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "New project",
+    "changeText": "新建项目",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Open project",
+    "changeText": "打开项目",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Recent projects",
+    "changeText": "最近项目",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "View all",
+    "changeText": "查看全部",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Try a new window for running parallel agents",
+    "changeText": "试试新开一个窗口运行并行智能体",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Clone repo",
+    "changeText": "克隆仓库",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Connect via SSH",
+    "changeText": "通过 SSH 连接",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "New Window",
+    "changeText": "新建窗口",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Open Folder...",
+    "changeText": "打开文件夹...",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Open Workspace from File...",
+    "changeText": "从文件打开工作区...",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Open Recent...",
+    "changeText": "打开最近使用...",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Add Folder to Workspace...",
+    "changeText": "将文件夹添加到工作区...",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Add files, folders, docs...",
+    "changeText": "添加文件、文件夹、文档...",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No files found",
+    "changeText": "未找到文件",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No matches found",
+    "changeText": "未找到匹配项",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No messages yet",
+    "changeText": "还没有消息",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Show Chat History",
+    "changeText": "显示聊天记录",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Try Again",
+    "changeText": "重试",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Open in New Window",
+    "changeText": "在新窗口中打开",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Waiting to be applied",
+    "changeText": "等待应用",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Listing resources",
+    "changeText": "正在列出资源",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No MCP resources available",
+    "changeText": "没有可用的 MCP 资源",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Error loading plugin",
+    "changeText": "加载插件失败",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Copy error details",
+    "changeText": "复制错误详情",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "View Details",
+    "changeText": "查看详情",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Try in Chat",
+    "changeText": "在对话中试用",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Open in Chat",
+    "changeText": "在对话中打开",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Remove from Cursor",
+    "changeText": "从 Cursor 中移除",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Enter a GitHub repository URL containing a plugin marketplace",
+    "changeText": "输入一个包含插件市场的 GitHub 仓库 URL",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "GitHub Repository URL",
+    "changeText": "GitHub 仓库 URL",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Please enter a GitHub URL",
+    "changeText": "请输入 GitHub URL",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Import from GitHub",
+    "changeText": "从 GitHub 导入",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Failed to import from GitHub",
+    "changeText": "从 GitHub 导入失败",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "This marketplace has already been imported. The plugins should already be available.",
+    "changeText": "该市场已导入，相关插件应该已经可用",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Only extensions that are available in the Cursor Marketplace can be imported.",
+    "changeText": "只有 Cursor 插件市场中可用的扩展才能被导入",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Try a different search term or browse by category",
+    "changeText": "试试其他搜索词，或按分类浏览",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Suggested",
+    "changeText": "推荐",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Imported",
+    "changeText": "已导入",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Local",
+    "changeText": "本地",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Cancel",
+    "changeText": "取消",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Close",
+    "changeText": "关闭",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Import",
+    "changeText": "导入",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Importing...",
+    "changeText": "正在导入...",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Verified by Cursor",
+    "changeText": "由 Cursor 验证",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "More Options",
+    "changeText": "更多选项",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Open",
+    "changeText": "打开",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Log Out",
+    "changeText": "退出登录",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "New Agent",
+    "changeText": "新建智能体",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Marketplace",
+    "changeText": "市场",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Home",
+    "changeText": "首页",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Open Workspace",
+    "changeText": "打开工作区",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Ask questions without making changes...",
+    "changeText": "提问但不修改内容...",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Plan New Idea",
+    "changeText": "规划新想法",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Ask",
+    "changeText": "提问",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Open Folder",
+    "changeText": "打开文件夹",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Open File",
+    "changeText": "打开文件",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Open File...",
+    "changeText": "打开文件...",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Search files",
+    "changeText": "搜索文件",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Add to Team",
+    "changeText": "添加到团队",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Show Less",
+    "changeText": "显示更少",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Sign Up",
+    "changeText": "注册",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Log In",
+    "changeText": "登录",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "More Themes",
+    "changeText": "更多主题",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Preview",
+    "changeText": "预览",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Save to Workspace",
+    "changeText": "保存到工作区",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Skip For Now",
+    "changeText": "暂时跳过",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Skip this step",
+    "changeText": "跳过这一步",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "The best way to code with AI",
+    "changeText": "用 AI 编码的最佳方式",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Add for Myself",
+    "changeText": "为我添加",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Add to Project",
+    "changeText": "添加到项目",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Removing...",
+    "changeText": "正在移除...",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Installing...",
+    "changeText": "正在安装...",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Show More",
+    "changeText": "显示更多",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "More actions",
+    "changeText": "更多操作",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Collapse All",
+    "changeText": "全部折叠",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Expand All",
+    "changeText": "全部展开",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Drag to adjust opacity",
+    "changeText": "拖动以调整不透明度",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Drag to adjust stroke weight",
+    "changeText": "拖动以调整描边粗细",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Browser view not found",
+    "changeText": "未找到浏览器视图",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Unknown error",
+    "changeText": "未知错误",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Copy Request ID",
+    "changeText": "复制请求 ID",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Open in Prompt Quality",
+    "changeText": "在 Prompt Quality 中打开",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "File",
+    "changeText": "文件",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Edit",
+    "changeText": "编辑",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "View",
+    "changeText": "视图",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Window",
+    "changeText": "窗口",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Help",
+    "changeText": "帮助",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Show Panel",
+    "changeText": "显示面板",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Subagents",
+    "changeText": "子智能体",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Show all (<!> more)",
+    "changeText": "显示全部（还有 <!> 项）",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Show less",
+    "changeText": "收起",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Hue",
+    "changeText": "色相",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Choose a tint color",
+    "changeText": "选择强调色",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Intensity",
+    "changeText": "强度",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Control how strongly the tint is applied",
+    "changeText": "控制强调色应用强度",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Reset to default font size",
+    "changeText": "恢复默认字体大小",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Decrease font size",
+    "changeText": "减小字体大小",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Increase font size",
+    "changeText": "增大字体大小",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Browser Automation",
+    "changeText": "浏览器自动化",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Browser automation disabled",
+    "changeText": "浏览器自动化已关闭",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Add a custom MCP tool in your user MCP config.",
+    "changeText": "在你的用户 MCP 配置中添加自定义 MCP 工具。",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Add Custom MCP",
+    "changeText": "添加自定义 MCP",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Configured in the dashboard",
+    "changeText": "已在控制台中配置",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Configure MCP servers in the dashboard to make them available in Cursor on desktop and in the cloud.",
+    "changeText": "在控制台中配置 MCP 服务器，使其可在桌面端和云端的 Cursor 中使用。",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Configure Team MCP Servers",
+    "changeText": "配置团队 MCP 服务器",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Required Domains",
+    "changeText": "必需域名",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Copy Domains",
+    "changeText": "复制域名",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Extension RPC Tracer",
+    "changeText": "扩展 RPC 跟踪器",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Search",
+    "changeText": "搜索",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Settings",
+    "changeText": "设置",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Account menu",
+    "changeText": "账户菜单",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Close Settings",
+    "changeText": "关闭设置",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Search marketplace plugins",
+    "changeText": "搜索市场插件",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Extend Cursor with Skills, Rules, Agents, Hooks, and MCPs",
+    "changeText": "使用技能、规则、智能体、钩子和 MCP 扩展 Cursor",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Use Rules to guide agent behavior, like enforcing best practices or coding standards. Rules can be applied always, by file path, or manually.",
+    "changeText": "使用规则来引导智能体行为，例如强制执行最佳实践或编码规范。规则可以始终应用、按文件路径应用，或手动触发。",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Skills are specialized capabilities that help the agent accomplish specific tasks. Skills will be invoked by the agent when relevant or can be triggered manually with / in chat.",
+    "changeText": "技能是帮助智能体完成特定任务的专门能力。智能体会在相关时自动调用技能，也可以在聊天中通过 / 手动触发。",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Create specialized agents for complex tasks. Subagents can be invoked by the agent to handle focused work in parallel.",
+    "changeText": "为复杂任务创建专门的智能体。子智能体可以由主智能体调用，并行处理聚焦工作。",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Create reusable workflows triggered with / prefix in chat. Use commands to standardize processes and make common tasks more efficient.",
+    "changeText": "创建可在聊天中通过 / 前缀触发的可复用工作流。使用命令来标准化流程，让常见任务更高效。",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No Subagents Yet",
+    "changeText": "暂无子智能体",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Create specialized agents to handle focused tasks",
+    "changeText": "创建子智能体来处理聚焦任务",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "New Subagent",
+    "changeText": "新建子智能体",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Commands",
+    "changeText": "命令",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No Commands Yet",
+    "changeText": "暂无命令",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Create commands to build reusable workflows",
+    "changeText": "创建命令来构建可复用工作流",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "New Command",
+    "changeText": "新建命令",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Prompts and limited telemetry may also be shared with model providers when you explicitly select their models.",
+    "changeText": "当你明确选择某个模型时，提示词和少量遥测数据也可能会共享给对应的模型提供方。",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "New",
+    "changeText": "新建",
+    "searchType": "exact"
+  }
+]

@@ -1,0 +1,269 @@
+[
+  {
+    "originalText": "Sign In",
+    "changeText": "登录",
+    "searchType": "normalizedExact"
+  },
+  {
+    "originalText": "Sign in",
+    "changeText": "登录",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "Learn more",
+    "changeText": "了解更多",
+    "searchType": "normalizedExact"
+  },
+  {
+    "originalText": "Learn More",
+    "changeText": "了解更多",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "No result",
+    "changeText": "无结果",
+    "searchType": "normalizedExact"
+  },
+  {
+    "originalText": "No results",
+    "changeText": "无结果",
+    "searchType": "normalizedExact"
+  },
+  {
+    "originalText": "More Options",
+    "changeText": "更多选项",
+    "searchType": "normalizedExact"
+  },
+  {
+    "originalText": "More options",
+    "changeText": "更多选项",
+    "searchType": "normalizedExact"
+  },
+  {
+    "originalText": "available for download",
+    "changeText": "可供下载",
+    "searchType": "normalizedExact"
+  },
+  {
+    "originalText": "Browser Mode",
+    "changeText": "浏览器模式",
+    "searchType": "exact"
+  },
+  {
+    "originalText": "^Browser Tab:\\s*(.+)$",
+    "changeText": "浏览器标签页：$1",
+    "searchType": "regex",
+    "flags": "i",
+    "coverageHints": [
+      "Browser Tab:"
+    ]
+  },
+  {
+    "originalText": "^View all\\s*\\((.+)\\)$",
+    "changeText": "查看全部（$1）",
+    "searchType": "regex",
+    "flags": "i",
+    "coverageHints": [
+      "View all ("
+    ]
+  },
+  {
+    "originalText": "^Something went wrong:\\s*(.+)$",
+    "changeText": "出错了：$1",
+    "searchType": "regex",
+    "flags": "i",
+    "coverageHints": [
+      "Something went wrong:"
+    ]
+  },
+  {
+    "originalText": "^Create\\s+/(.+)\\s+skill$",
+    "changeText": "创建 /$1 技能",
+    "searchType": "regex",
+    "flags": "i",
+    "coverageHints": [
+      "Create /"
+    ]
+  },
+  {
+    "originalText": "System",
+    "changeText": "跟随系统",
+    "searchType": "normalizedExact",
+    "scopeContainsText": [
+      "Theme",
+      "High contrast",
+      "Light",
+      "Dark"
+    ]
+  },
+  {
+    "originalText": "Light",
+    "changeText": "浅色",
+    "searchType": "normalizedExact",
+    "scopeContainsText": [
+      "Theme",
+      "High contrast",
+      "System",
+      "Dark"
+    ]
+  },
+  {
+    "originalText": "Dark",
+    "changeText": "深色",
+    "searchType": "normalizedExact",
+    "scopeContainsText": [
+      "Theme",
+      "High contrast",
+      "System",
+      "Light"
+    ]
+  },
+  {
+    "originalText": "High contrast",
+    "changeText": "高对比度",
+    "searchType": "normalizedExact",
+    "scopeContainsText": [
+      "Theme",
+      "System",
+      "Light",
+      "Dark"
+    ]
+  },
+  {
+    "originalText": "Browser",
+    "changeText": "浏览器",
+    "searchType": "normalizedExact",
+    "scopeContainsText": [
+      "Browser Mode",
+      "Show Localhost Links in Browser"
+    ]
+  },
+  {
+    "originalText": "Off",
+    "changeText": "关闭",
+    "searchType": "normalizedExact",
+    "scopeContainsText": [
+      "Browser Mode",
+      "Browser Tab"
+    ]
+  },
+  {
+    "originalText": "High",
+    "changeText": "高精度",
+    "searchType": "normalizedExact",
+    "scopeContainsText": [
+      "GPT-",
+      "Ask"
+    ]
+  },
+  {
+    "originalText": "Fast",
+    "changeText": "快速",
+    "searchType": "normalizedExact",
+    "scopeContainsText": [
+      "GPT-",
+      "Ask"
+    ]
+  },
+  {
+    "originalText": "System",
+    "changeText": "跟随系统",
+    "searchType": "normalizedExact",
+    "scopeContainsText": [
+      "Theme",
+      "High contrast",
+      "Light",
+      "Dark",
+      "Hue",
+      "Intensity",
+      "主题",
+      "色相",
+      "强度",
+      "界面字体大小"
+    ]
+  },
+  {
+    "originalText": "Tools",
+    "changeText": "工具",
+    "searchType": "normalizedExact",
+    "scopeContainsText": [
+      "MCP Servers",
+      "Browser Automation",
+      "Localhost",
+      "Cloud"
+    ]
+  },
+  {
+    "originalText": "Cloud",
+    "changeText": "云端",
+    "searchType": "normalizedExact",
+    "scopeContainsText": [
+      "MCP Servers",
+      "Configured in the dashboard",
+      "Tools"
+    ]
+  },
+  {
+    "originalText": "Browser",
+    "changeText": "浏览器",
+    "searchType": "normalizedExact",
+    "scopeContainsText": [
+      "Browser Mode",
+      "Show Localhost Links in Browser",
+      "Browser Automation",
+      "MCP Servers"
+    ]
+  },
+  {
+    "originalText": "Off",
+    "changeText": "关闭",
+    "searchType": "normalizedExact",
+    "scopeContainsText": [
+      "Browser Mode",
+      "Browser Tab",
+      "Browser Automation",
+      "Localhost",
+      "浏览器自动化",
+      "浏览器标签页",
+      "Localhost 链接"
+    ]
+  },
+  {
+    "originalText": "Manage",
+    "changeText": "管理",
+    "searchType": "normalizedExact",
+    "scopeContainsText": [
+      "Configured in the dashboard",
+      "Team MCP Servers"
+    ]
+  },
+  {
+    "originalText": "Default",
+    "changeText": "默认",
+    "searchType": "normalizedExact",
+    "scopeContainsText": [
+      "更新访问权限",
+      "Extension RPC Tracer",
+      "Development"
+    ]
+  },
+  {
+    "originalText": "Development",
+    "changeText": "开发版",
+    "searchType": "normalizedExact",
+    "scopeContainsText": [
+      "更新访问权限",
+      "Extension RPC Tracer",
+      "Default"
+    ]
+  },
+  {
+    "originalText": "^Show all\\s*\\((.+) more\\)$",
+    "changeText": "显示全部（还有 $1 项）",
+    "searchType": "regex",
+    "flags": "i",
+    "coverageHints": [
+      "Show all ("
+    ]
+  }
+]
