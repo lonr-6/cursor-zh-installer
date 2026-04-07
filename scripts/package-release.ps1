@@ -34,6 +34,7 @@ $includePaths = @(
   'LICENSE',
   '.gitignore',
   'package.json',
+  'assets',
   'scripts',
   'translations',
   'templates',

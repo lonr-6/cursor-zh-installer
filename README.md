@@ -5,8 +5,8 @@
 它不是 Cursor 官方产品，也不是 Cursor Marketplace 插件，更不是单独的 skill。它的定位是：
 
 - 一个可审查源码的独立工具仓库
-- 一个对 `Codex / Cursor / Claude` 等 agent 友好的自动安装仓库
-- 一个可持续维护的 Cursor 中文增强方案
+- 一个对 `Codex / Cursor / Claude` 这类 agent 友好的自动安装仓库
+- 一个可持续维护、可更新自愈的 Cursor 中文增强方案
 
 ## 适用范围
 
@@ -19,16 +19,16 @@
 ## 仓库包含什么
 
 - 汉化核心脚本
-- 翻译词库
+- 翻译词库与运行时规则
 - 安装、诊断、卸载、打包脚本
-- 面向人类和 agent 的文档
+- 面向人类和 agent 的安装文档
 - GitHub Actions 工作流
 
 ## 仓库不包含什么
 
 - Cursor 原始安装文件
-- 任何用户账号数据、历史对话、配置备份
-- 运行时缓存、日志、截图、备份目录
+- 任意用户账号数据、历史对话、配置备份
+- 运行时缓存、日志、备份目录
 
 ## 快速安装
 
@@ -38,7 +38,7 @@
 powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 ```
 
-安装完成后可执行诊断：
+安装完成后执行诊断：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\doctor.ps1
@@ -56,6 +56,34 @@ powershell -ExecutionPolicy Bypass -File .\scripts\uninstall.ps1
 - `node scripts/cursor-zh-tool.js ensure`
 - `node scripts/cursor-zh-tool.js verify`
 - `node scripts/cursor-zh-tool.js start`
+
+## 效果截图
+
+下面这些截图来自当前仓库作者的真实效果图，桌面原图 `1-7` 已整理进仓库，方便别人直接看结果。
+
+### Marketplace 与插件详情
+
+| Marketplace 首页 | Marketplace 分类页 | 插件详情页 |
+|---|---|---|
+| ![Marketplace localized overview](assets/screenshots/01-marketplace-localized-overview.png) | ![Marketplace categories](assets/screenshots/06-marketplace-categories.png) | ![Marketplace Superpowers detail](assets/screenshots/07-marketplace-superpowers-detail.png) |
+
+### 设置页覆盖效果
+
+| 常规 | 外观 | 标签 |
+|---|---|---|
+| ![General settings](assets/screenshots/02-settings-general.png) | ![Appearance settings](assets/screenshots/03-settings-appearance.png) | ![Tabs settings](assets/screenshots/04-settings-tabs.png) |
+
+### 智能体工作流配置
+
+| 规则、技能、子智能体 |
+|---|
+| ![Rules skills subagents](assets/screenshots/05-settings-rules-skills-subagents.png) |
+
+## 适合谁用
+
+- 想把 Windows Cursor 汉化得更完整的人
+- 不想每次 Cursor 更新后重新手改文件的人
+- 希望让 agent 自动完成安装、校验和启动的人
 
 ## 给 agent 的说明
 

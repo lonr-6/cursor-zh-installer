@@ -1,6 +1,6 @@
 # Agent 安装说明
 
-这个文档是给 `Codex / Cursor / Claude` 等 agent 用的。
+这个文档是给 `Codex / Cursor / Claude` 这类 agent 用的。
 
 ## 非交互安装流程
 
@@ -26,7 +26,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\doctor.ps1
    - Cursor 路径
    - Cursor 版本
    - VS Code 内核版本
-   - 官方语言包兼容性
+   - 官方语言包兼容状态
    - 快捷方式是否创建成功
    - 日常启动命令
 
