@@ -296,12 +296,6 @@ test('apply then verify succeeds against an isolated fixture install', () => {
     'overlay',
     'cursor-win.dynamic.json'
   );
-  const marketplaceCachePath = path.join(
-    fixture.workspaceRoot,
-    'translations',
-    'cache',
-    'marketplace.descriptions.json'
-  );
   const translatedMainText = fs.readFileSync(translatedMainPath, 'utf8');
   const translatorBootstrapText = fs.readFileSync(translatorBootstrapPath, 'utf8');
   const translatedNlsMessages = JSON.parse(fs.readFileSync(nlsMessagesPath, 'utf8'));
@@ -319,26 +313,22 @@ test('apply then verify succeeds against an isolated fixture install', () => {
   ]);
   assert.match(translatedWorkbenchText, /Cursor ZH generated runtime/);
   assert.match(translatedWorkbenchText, /normalizedExact/);
-  assert.match(translatedWorkbenchText, /marketplaceRemoteTranslation/);
-  assert.match(translatedWorkbenchText, /cursor-zh-marketplace-cache-v1/);
-  assert.match(translatedWorkbenchText, /cursor-zh:\/\/translate\?q=/);
-  assert.match(translatedWorkbenchText, /"enabled":false/);
   assert.match(translatedWorkbenchText, /"mode":"balanced"/);
   assert.match(translatedWorkbenchText, /rescanDelaysMs/);
+  assert.match(translatedWorkbenchText, /observeScopeSelectors/);
+  assert.match(translatedWorkbenchText, /marketplaceRemoteTranslationEnabled/);
   assert.match(translatedWorkbenchText, /setTimeout\(\(\) => periodicScan\(\), delay\)/);
   assert.doesNotMatch(translatedWorkbenchText, /setInterval\(periodicScan, 2000\)/);
   assert.match(translatedWorkbenchText, /attachShadow/);
   assert.match(translatedWorkbenchText, /observeExistingShadowRoots/);
   assert.match(translatedWorkbenchText, /bindFrame/);
   assert.match(translatedWorkbenchText, /observeExistingFrames/);
-  assert.match(translatedWorkbenchText, /__cursorZhTranslateMarketplacePlugins/);
-  assert.match(translatedWorkbenchText, /__cursorZhTranslateMarketplaceResponse/);
+  assert.match(translatedWorkbenchText, /observeDiscoveryRoot/);
+  assert.doesNotMatch(translatedWorkbenchText, /__cursorZhTranslateMarketplacePlugins/);
+  assert.doesNotMatch(translatedWorkbenchText, /__cursorZhTranslateMarketplaceResponse/);
   assert.match(translatedWorkbenchText, /精选/);
   assert.match(translatedWorkbenchText, /基础设施/);
   assert.match(translatedWorkbenchText, /数据与分析/);
-  assert.ok(
-    translatedWorkbenchText.includes('[class*=\\"plugin\\"][class*=\\"description\\"]')
-  );
   assert.match(translatedWorkbenchText, /"New project"/);
   assert.match(translatedWorkbenchText, /新建项目/);
   assert.match(translatedWorkbenchText, /"Error loading plugin"/);
@@ -365,7 +355,7 @@ test('apply then verify succeeds against an isolated fixture install', () => {
   assert.match(translatedWorkbenchText, /必需域名/);
   assert.match(translatedWorkbenchText, /复制域名/);
   assert.match(translatedWorkbenchText, /扩展 RPC 跟踪器/);
-  assert.doesNotMatch(
+  assert.match(
     translatedWorkbenchText,
     /const t=\[\.\.\.\(await n\.listMarketplacePlugins\(\{\}\)\)\.plugins\]\.map\(l2\);/
   );
@@ -374,15 +364,13 @@ test('apply then verify succeeds against an isolated fixture install', () => {
   assert.ok(fs.existsSync(generatedNlsMessagesPath));
   assert.ok(fs.existsSync(generatedWorkbenchPath));
   assert.match(translatorBootstrapText, /MAIN_TRANSLATED_FILENAME/);
-  assert.match(translatorBootstrapText, /TRANSLATE_SCHEME/);
-  assert.match(translatorBootstrapText, /registerSchemesAsPrivileged/);
-  assert.match(translatorBootstrapText, /REMOTE_TRANSLATE_ENDPOINT/);
-  assert.match(translatorBootstrapText, /ensureTranslatePayload/);
+  assert.doesNotMatch(translatorBootstrapText, /TRANSLATE_SCHEME/);
+  assert.doesNotMatch(translatorBootstrapText, /registerSchemesAsPrivileged/);
+  assert.doesNotMatch(translatorBootstrapText, /REMOTE_TRANSLATE_ENDPOINT/);
+  assert.doesNotMatch(translatorBootstrapText, /ensureTranslatePayload/);
   assert.match(translatorBootstrapText, /await import\(MAIN_ENTRY\);/);
   assert.ok(fs.existsSync(cursorWinOverlayPath));
   assert.ok(fs.existsSync(cursorWinDynamicPath));
-  assert.ok(fs.existsSync(marketplaceCachePath));
-  assert.deepEqual(JSON.parse(fs.readFileSync(marketplaceCachePath, 'utf8')), {});
   assert.equal(JSON.parse(fs.readFileSync(argvPath, 'utf8')).locale, 'zh-cn');
   assert.equal(JSON.parse(fs.readFileSync(localeMirrorPath, 'utf8')).locale, 'zh-cn');
   assert.equal(
@@ -390,10 +378,10 @@ test('apply then verify succeeds against an isolated fixture install', () => {
     'Cursor 本地优先'
   );
   assert.match(applyResult.stdout, /Cursor Win 动态规则条目/);
-  assert.match(applyResult.stdout, /Marketplace 远端缓存种子/);
+  assert.match(applyResult.stdout, /运行模式：balanced/);
   assert.match(verifyResult.stdout, /\[Cursor Win 覆盖\]/);
   assert.match(verifyResult.stdout, /\[动态规则覆盖\]/);
-  assert.match(verifyResult.stdout, /\[Marketplace 远端翻译\]/);
+  assert.match(verifyResult.stdout, /\[运行时策略\]/);
   assert.match(verifyResult.stdout, /translated nls 消息文件已生成。/);
-  assert.match(verifyResult.stdout, /种子缓存条目: 0/);
+  assert.match(verifyResult.stdout, /Marketplace 远端描述翻译: 关闭/);
 });

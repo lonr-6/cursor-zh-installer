@@ -100,22 +100,20 @@ test('buildTranslatedWorkbenchBundle prepends runtime translator code and runtim
       runtimeConfig: {
         mode: 'balanced',
         rescanDelaysMs: [600, 1800],
-        marketplaceRemoteTranslation: {
-          enabled: false,
-          storageKey: 'cursor-zh-marketplace-cache-v1',
-        },
+        observeScopeSelectors: ['[class*="settings"]', '[class*="marketplace"]'],
+        marketplaceRemoteTranslationEnabled: false,
       },
     },
   });
 
   assert.match(bundle, /Cursor ZH generated runtime/);
   assert.match(bundle, /const translationMappings =/);
-  assert.match(bundle, /marketplaceRemoteTranslation/);
-  assert.match(bundle, /cursor-zh-marketplace-cache-v1/);
-  assert.match(bundle, /__cursorZhTranslateMarketplacePlugins/);
-  assert.match(bundle, /__cursorZhTranslateMarketplaceResponse/);
   assert.match(bundle, /mode":"balanced"/);
   assert.match(bundle, /rescanDelaysMs/);
+  assert.match(bundle, /observeScopeSelectors/);
+  assert.match(bundle, /observeDiscoveryRoot/);
+  assert.doesNotMatch(bundle, /__cursorZhTranslateMarketplacePlugins/);
+  assert.doesNotMatch(bundle, /__cursorZhTranslateMarketplaceResponse/);
   assert.match(bundle, /console\.log\("workbench"\);/);
 });
 
@@ -127,10 +125,8 @@ test('buildTranslatedWorkbenchBundle uses lightweight rescans instead of interva
       runtimeConfig: {
         mode: 'balanced',
         rescanDelaysMs: [600, 1800],
-        marketplaceRemoteTranslation: {
-          enabled: false,
-          storageKey: 'cursor-zh-marketplace-cache-v1',
-        },
+        observeScopeSelectors: ['[class*="settings"]', '[class*="marketplace"]'],
+        marketplaceRemoteTranslationEnabled: false,
       },
     },
   });
@@ -138,6 +134,7 @@ test('buildTranslatedWorkbenchBundle uses lightweight rescans instead of interva
   assert.doesNotMatch(bundle, /setInterval\(periodicScan, 2000\)/);
   assert.match(bundle, /setTimeout\(\(\) => periodicScan\(\), delay\)/);
   assert.match(bundle, /Array\.isArray\(translationMetadata\.runtimeConfig\.rescanDelaysMs\)/);
+  assert.doesNotMatch(bundle, /cursor-zh:\/\/translate\?q=/);
 });
 
 test('buildTranslatedWorkbenchBundle rewrites safe exact string literals in source', () => {
@@ -386,7 +383,7 @@ test('analyzeDynamicRuleCoverage reports missing dynamic rules in bundle', () =>
   assert.deepEqual(coverage.missingRules, ['Something went wrong:']);
 });
 
-test('applyStaticSourceTranslations patches marketplace data loading call sites', () => {
+test('applyStaticSourceTranslations leaves marketplace data loading call sites unchanged', () => {
   const translated = applyStaticSourceTranslations(
     [
       'async function FXy(n){const t=[...(await n.listMarketplacePlugins({})).plugins].map(l2);try{const i=await n.listMarketplaces({}),r=await Promise.all(i.marketplaces.map(async o=>[...(await n.listMarketplacePlugins({marketplaceId:o.id})).plugins].map(l2))),s=new Map;return t}}',
@@ -396,10 +393,10 @@ test('applyStaticSourceTranslations patches marketplace data loading call sites'
     []
   );
 
-  assert.match(translated, /__cursorZhTranslateMarketplacePlugins/);
-  assert.match(translated, /__cursorZhTranslateMarketplaceResponse/);
-  assert.doesNotMatch(
+  assert.match(
     translated,
     /const t=\[\.\.\.\(await n\.listMarketplacePlugins\(\{\}\)\)\.plugins\]\.map\(l2\);/
   );
+  assert.doesNotMatch(translated, /__cursorZhTranslateMarketplacePlugins/);
+  assert.doesNotMatch(translated, /__cursorZhTranslateMarketplaceResponse/);
 });

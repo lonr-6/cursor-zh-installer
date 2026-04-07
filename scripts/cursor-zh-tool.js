@@ -113,36 +113,19 @@ function isTranslatorBootstrapSource(text) {
 
 function createBootstrapSource() {
   return [
-    "import { app, protocol, session } from 'electron';",
+    "import { app, session } from 'electron';",
     "import { basename, dirname, join } from 'node:path';",
-    "import { createHash } from 'node:crypto';",
-    "import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';",
+    "import { existsSync } from 'node:fs';",
     "import { fileURLToPath } from 'node:url';",
     '',
     "const TARGET_FILENAME = 'workbench.desktop.main.js';",
     "const TRANSLATED_FILENAME = 'workbench.desktop.main_translated.js';",
     "const MAIN_TRANSLATED_FILENAME = 'main_translated.js';",
-    "const TRANSLATE_CACHE_DIRNAME = 'cursor-zh-marketplace-cache';",
-    "const REMOTE_TRANSLATE_ENDPOINT = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q=';",
     "const TARGET_SCHEME = 'vscode-file';",
-    "const TRANSLATE_SCHEME = 'cursor-zh';",
     'const BOOTSTRAP_DIR = dirname(fileURLToPath(import.meta.url));',
     'const MAIN_ENTRY = existsSync(join(BOOTSTRAP_DIR, MAIN_TRANSLATED_FILENAME))',
     "  ? './main_translated.js'",
     "  : './main.js';",
-    'const translateFileCache = new Map();',
-    '',
-    'protocol.registerSchemesAsPrivileged([',
-    '  {',
-    '    scheme: TRANSLATE_SCHEME,',
-    '    privileges: {',
-    '      standard: true,',
-    '      secure: true,',
-    '      supportFetchAPI: true,',
-    '      corsEnabled: true',
-    '    }',
-    '  }',
-    ']);',
     '',
     'function toVscodePath(url) {',
     '  try {',
@@ -176,72 +159,6 @@ function createBootstrapSource() {
     '  return existsSync(join(dirname(filePath), TRANSLATED_FILENAME));',
     '}',
     '',
-    'function fallbackTranslatePayload(text) {',
-    '  const value = String(text || "");',
-    '  return JSON.stringify([[[value, value, null, null]]]);',
-    '}',
-    '',
-    'function translateCachePath(text) {',
-    '  const digest = createHash("sha256").update(String(text || ""), "utf8").digest("hex");',
-    '  const cacheDir = join(app.getPath("userData"), TRANSLATE_CACHE_DIRNAME);',
-    '  mkdirSync(cacheDir, { recursive: true });',
-    '  return join(cacheDir, `${digest}.json`);',
-    '}',
-    '',
-    'async function ensureTranslatePayload(text) {',
-    '  const current = String(text || "");',
-    '  const cachePath = translateCachePath(current);',
-    '  if (existsSync(cachePath)) return readFileSync(cachePath, "utf8");',
-    '  if (translateFileCache.has(current)) return translateFileCache.get(current);',
-    '  const task = (async () => {',
-    '    let payload = fallbackTranslatePayload(current);',
-    '    try {',
-    '      const response = await fetch(`${REMOTE_TRANSLATE_ENDPOINT}${encodeURIComponent(current)}`);',
-    '      if (response.ok) {',
-    '        payload = await response.text();',
-    '      }',
-    '    } catch {}',
-    '    writeFileSync(cachePath, payload, "utf8");',
-    '    return payload;',
-    '  })().finally(() => {',
-    '    translateFileCache.delete(current);',
-    '  });',
-    '  translateFileCache.set(current, task);',
-    '  return task;',
-    '}',
-    '',
-    'function buildTranslateResponse(payload) {',
-    '  return new Response(payload, {',
-    '    status: 200,',
-    '    headers: {',
-    '      "content-type": "application/json; charset=utf-8",',
-    '      "access-control-allow-origin": "*",',
-    '      "cache-control": "no-store"',
-    '    }',
-    '  });',
-    '}',
-    '',
-    'async function installTranslateHandler() {',
-    '  if (!session.defaultSession || !session.defaultSession.protocol) return;',
-    '  const protocolHost = session.defaultSession.protocol;',
-    '  if (typeof protocolHost.isProtocolHandled === "function") {',
-    '    try {',
-    '      if (await protocolHost.isProtocolHandled(TRANSLATE_SCHEME)) return;',
-    '    } catch {}',
-    '  }',
-    '  if (typeof protocolHost.handle !== "function") return;',
-    '  await protocolHost.handle(TRANSLATE_SCHEME, async (request) => {',
-    '    try {',
-    '      const parsed = new URL(request.url);',
-    '      const text = parsed.searchParams.get("q") || "";',
-    '      const payload = await ensureTranslatePayload(text);',
-    '      return buildTranslateResponse(payload);',
-    '    } catch {',
-    '      return buildTranslateResponse(fallbackTranslatePayload(""));',
-    '    }',
-    '  });',
-    '}',
-    '',
     'function installRedirect() {',
     '  const original = session.defaultSession.protocol.registerFileProtocol;',
     '  session.defaultSession.protocol.registerFileProtocol = function patchedRegister(scheme, handler) {',
@@ -262,7 +179,6 @@ function createBootstrapSource() {
     '',
     'function installRuntimeHandlers() {',
     '  installRedirect();',
-    '  installTranslateHandler().catch(() => {});',
     '}',
     '',
     'if (app.isReady()) installRuntimeHandlers();',
@@ -1021,11 +937,6 @@ const DYNAMIC_MAPPING_PATH = path.join(
   TRANSLATION_OVERLAY_DIR,
   'cursor-win.dynamic.json'
 );
-const TRANSLATION_CACHE_DIR = path.join(WORKSPACE_ROOT, 'translations', 'cache');
-const MARKETPLACE_REMOTE_CACHE_PATH = path.join(
-  TRANSLATION_CACHE_DIR,
-  'marketplace.descriptions.json'
-);
 
 function asArray(value) {
   return Array.isArray(value) ? value : [];
@@ -1040,7 +951,6 @@ function syncJsonArrayFileWithDefaults(filePath, defaults) {
 
 function seedOverlayFiles() {
   ensureDir(TRANSLATION_OVERLAY_DIR);
-  ensureDir(TRANSLATION_CACHE_DIR);
 
   syncJsonArrayFileWithDefaults(OVERLAY_MAPPING_PATH, defaultOverlayMappings());
   syncJsonArrayFileWithDefaults(
@@ -1070,9 +980,6 @@ function seedOverlayFiles() {
     });
   }
 
-  if (!fs.existsSync(MARKETPLACE_REMOTE_CACHE_PATH)) {
-    writeJson(MARKETPLACE_REMOTE_CACHE_PATH, {});
-  }
 }
 
 function loadMergedMappings(context, options = {}) {
@@ -1083,16 +990,11 @@ function loadMergedMappings(context, options = {}) {
   const overlayMappings = asArray(readJsonIfExists(OVERLAY_MAPPING_PATH, []));
   const cursorWinCommonMappings = asArray(readJsonIfExists(CURSOR_WIN_COMMON_PATH, []));
   const dynamicMappings = asArray(readJsonIfExists(DYNAMIC_MAPPING_PATH, []));
-  const marketplaceRemoteCacheSeed = readJsonIfExists(
-    MARKETPLACE_REMOTE_CACHE_PATH,
-    {}
-  );
   return {
     baseMappings,
     overlayMappings,
     cursorWinCommonMappings,
     dynamicMappings,
-    marketplaceRemoteCacheSeed,
     mergedMappings: mergeMappings(
       mergeMappings(
         mergeMappings(baseMappings, overlayMappings),
@@ -1107,48 +1009,23 @@ function buildRuntimeConfig(mappingInfo) {
   return {
     mode: 'balanced',
     rescanDelaysMs: [600, 1800],
-    marketplaceRemoteTranslation: {
-      enabled: false,
-      endpoint: 'cursor-zh://translate?q=',
-      storageKey: 'cursor-zh-marketplace-cache-v1',
-      debugDiagnostics: false,
-      descriptionSelectors: [
-        '.ui-plugin-item__subtitle',
-        '.ui-add-plugin-modal__content-header-description',
-        '.onboarding-v2-marketplace-card-desc',
-        '[class*="marketplace"][class*="desc"]',
-        '[class*="marketplace"][class*="description"]',
-        '[class*="plugin"][class*="subtitle"]',
-        '[class*="plugin"][class*="desc"]',
-        '[class*="plugin"][class*="description"]',
-        '[class*="skill"][class*="desc"]',
-        '[class*="skill"][class*="description"]',
-        '[class*="rule"][class*="desc"]',
-        '[class*="rule"][class*="description"]',
-        '[class*="subagent"][class*="desc"]',
-        '[class*="subagent"][class*="description"]',
-        '[class*="command"][class*="desc"]',
-        '[class*="command"][class*="description"]',
-        '[class*="settings"][class*="subtitle"]',
-        '[class*="settings"][class*="description"]',
-        '[class*="onboarding"][class*="desc"]',
-        '[class*="onboarding"][class*="description"]',
-      ],
-      nameSelectors: [
-        '.ui-plugin-item__name',
-        '.onboarding-v2-marketplace-card-name',
-        '.ui-add-plugin-modal__content-header-title',
-        '.ui-add-plugin-modal__publisher-name',
-        '[class*="plugin"][class*="name"]',
-        '[class*="marketplace"][class*="title"]',
-        '[class*="publisher"][class*="name"]',
-      ],
-      specialTerms: ['Cursor', 'MCP', 'SSH', 'GitHub'],
-      cacheSeed:
-        mappingInfo && mappingInfo.marketplaceRemoteCacheSeed
-          ? mappingInfo.marketplaceRemoteCacheSeed
-          : {},
-    },
+    observeScopeSelectors: [
+      '[class*="settings"]',
+      '[class*="marketplace"]',
+      '[class*="plugin"]',
+      '[class*="skill"]',
+      '[class*="rule"]',
+      '[class*="subagent"]',
+      '[class*="mcp"]',
+      '[class*="onboarding"]',
+      '[class*="agent"]',
+      '[role="dialog"]',
+      '[role="menu"]',
+      'main',
+      'aside',
+      'nav',
+    ],
+    marketplaceRemoteTranslationEnabled: false,
   };
 }
 
@@ -1185,20 +1062,14 @@ function buildDynamicCoverage(context, mappings, targets) {
   };
 }
 
-function buildMarketplaceRemoteTranslationReport(mappingInfo) {
+function buildRuntimeStrategyReport(mappingInfo) {
   const fullRuntimeConfig = buildRuntimeConfig(mappingInfo);
-  const runtimeConfig = fullRuntimeConfig.marketplaceRemoteTranslation;
   return {
     mode: fullRuntimeConfig.mode,
     rescanDelaysMs: fullRuntimeConfig.rescanDelaysMs,
-    enabled: Boolean(runtimeConfig.enabled),
-    endpoint: runtimeConfig.endpoint,
-    storageKey: runtimeConfig.storageKey,
-    descriptionSelectorCount: runtimeConfig.descriptionSelectors.length,
-    nameSelectorCount: runtimeConfig.nameSelectors.length,
-    specialTermCount: runtimeConfig.specialTerms.length,
-    seedEntryCount: Object.keys(mappingInfo.marketplaceRemoteCacheSeed || {}).length,
-    cacheFilePath: MARKETPLACE_REMOTE_CACHE_PATH,
+    scopeSelectorCount: fullRuntimeConfig.observeScopeSelectors.length,
+    marketplaceRemoteTranslationEnabled:
+      Boolean(fullRuntimeConfig.marketplaceRemoteTranslationEnabled),
   };
 }
 
@@ -1210,7 +1081,7 @@ function buildManifest(
   backupDir,
   cursorWinCoverage,
   dynamicCoverage,
-  marketplaceRemoteTranslation
+  runtimeStrategy
 ) {
   return {
     generatedAt: new Date().toISOString(),
@@ -1236,11 +1107,11 @@ function buildManifest(
       cursorWinCommon: mappingInfo.cursorWinCommonMappings.length,
       dynamic: mappingInfo.dynamicMappings.length,
       merged: mappingInfo.mergedMappings.length,
-      remoteCacheSeed: Object.keys(mappingInfo.marketplaceRemoteCacheSeed || {}).length,
+      scopeSelectors: runtimeStrategy.scopeSelectorCount,
     },
     cursorWinCoverage,
     dynamicCoverage,
-    marketplaceRemoteTranslation,
+    runtimeStrategy,
     files: {
       packageJsonPath: context.paths.packageJsonPath,
       translatorBootstrapPath: context.paths.translatorBootstrapPath,
@@ -1254,7 +1125,6 @@ function buildManifest(
       localeMirrorPath: context.paths.userLocaleMirrorPath,
       cursorWinCommonPath: CURSOR_WIN_COMMON_PATH,
       dynamicMappingPath: DYNAMIC_MAPPING_PATH,
-      marketplaceRemoteCachePath: MARKETPLACE_REMOTE_CACHE_PATH,
     },
     hashes: {
       packageJson: sha256OfFile(context.paths.packageJsonPath),
@@ -1267,7 +1137,6 @@ function buildManifest(
       workbenchOriginal: sha256OfFile(context.paths.workbenchOriginalPath),
       workbenchTranslated: sha256OfFile(context.paths.workbenchTranslatedPath),
       generatedWorkbench: sha256OfFile(GENERATED_WORKBENCH_PATH),
-      marketplaceRemoteCacheSeed: sha256OfFile(MARKETPLACE_REMOTE_CACHE_PATH),
     },
   };
 }
@@ -1365,20 +1234,13 @@ function verifyState(context, installMetadata, languagePack) {
     info.push('Cursor Win 动态规则覆盖源存在。');
   }
 
-  if (!fs.existsSync(MARKETPLACE_REMOTE_CACHE_PATH)) {
-    issues.push('Marketplace 远端描述缓存种子文件不存在。');
-  } else {
-    info.push('Marketplace 远端描述缓存种子文件存在。');
-  }
-
   const cursorWinCoverage = buildCursorWinCoverage(context, mappingInfo.mergedMappings);
   const dynamicCoverage = buildDynamicCoverage(
     context,
     mappingInfo.dynamicMappings,
     defaultCursorWinDynamicMappings()
   );
-  const marketplaceRemoteTranslation =
-    buildMarketplaceRemoteTranslationReport(mappingInfo);
+  const runtimeStrategy = buildRuntimeStrategyReport(mappingInfo);
 
   if (!cursorWinCoverage.sourceAvailable) {
     warnings.push('无法读取 workbench 原始 bundle，未执行 Cursor Win 覆盖检查。');
@@ -1398,7 +1260,7 @@ function verifyState(context, installMetadata, languagePack) {
     warnings,
     cursorWinCoverage,
     dynamicCoverage,
-    marketplaceRemoteTranslation,
+    runtimeStrategy,
     mappingInfo,
   };
 }
@@ -1417,16 +1279,16 @@ function printDynamicCoverage(coverage) {
   }
 }
 
-function printMarketplaceRemoteTranslation(report) {
-  console.log('\n[Marketplace 远端翻译]');
+function printRuntimeStrategy(report) {
+  console.log('\n[运行时策略]');
   console.log(`  - 运行模式: ${report.mode}`);
   console.log(`  - 补扫延迟: ${Array.isArray(report.rescanDelaysMs) ? report.rescanDelaysMs.join(', ') : 'none'}`);
-  console.log(`  - 已启用: ${report.enabled ? '是' : '否'}`);
-  console.log(`  - 描述选择器: ${report.descriptionSelectorCount}`);
-  console.log(`  - 名称保护选择器: ${report.nameSelectorCount}`);
-  console.log(`  - 特殊词白名单: ${report.specialTermCount}`);
-  console.log(`  - 种子缓存条目: ${report.seedEntryCount}`);
-  console.log(`  - 存储键: ${report.storageKey}`);
+  console.log(`  - 观察范围选择器: ${report.scopeSelectorCount}`);
+  console.log(
+    `  - Marketplace 远端描述翻译: ${
+      report.marketplaceRemoteTranslationEnabled ? '开启' : '关闭'
+    }`
+  );
 }
 
 function runApply(context) {
@@ -1478,8 +1340,7 @@ function runApply(context) {
     mappingInfo.dynamicMappings,
     defaultCursorWinDynamicMappings()
   );
-  const marketplaceRemoteTranslation =
-    buildMarketplaceRemoteTranslationReport(mappingInfo);
+  const runtimeStrategy = buildRuntimeStrategyReport(mappingInfo);
 
   const manifest = buildManifest(
     context,
@@ -1489,7 +1350,7 @@ function runApply(context) {
     backupDir,
     cursorWinCoverage,
     dynamicCoverage,
-    marketplaceRemoteTranslation
+    runtimeStrategy
   );
   writeManifest(manifest);
 
@@ -1508,7 +1369,7 @@ function runApply(context) {
   console.log(`Cursor Win 缺失关键词：${cursorWinCoverage.missingTargets.length}`);
   console.log(`动态规则命中 bundle：${dynamicCoverage.bundleRuleCount}`);
   console.log(`动态规则缺失：${dynamicCoverage.missingRules.length}`);
-  console.log(`Marketplace 远端缓存种子：${marketplaceRemoteTranslation.seedEntryCount}`);
+  console.log(`运行模式：${runtimeStrategy.mode}`);
   if (shortcutPath) {
     console.log(`已创建桌面快捷方式：${shortcutPath}`);
   }
@@ -1523,7 +1384,7 @@ function runVerify(context) {
   printReport('Cursor 汉化状态', result);
   printCursorWinCoverage(result.cursorWinCoverage);
   printDynamicCoverage(result.dynamicCoverage);
-  printMarketplaceRemoteTranslation(result.marketplaceRemoteTranslation);
+  printRuntimeStrategy(result.runtimeStrategy);
 
   if (fs.existsSync(BUILD_MANIFEST_PATH)) {
     const manifest = readJson(BUILD_MANIFEST_PATH);
@@ -1536,9 +1397,7 @@ function runVerify(context) {
       `  - Cursor Win 条目: ${manifest.mappingCounts?.cursorWinCommon ?? 'unknown'}`
     );
     console.log(`  - 动态规则条目: ${manifest.mappingCounts?.dynamic ?? 'unknown'}`);
-    console.log(
-      `  - Marketplace 种子缓存: ${manifest.mappingCounts?.remoteCacheSeed ?? 'unknown'}`
-    );
+    console.log(`  - 观察范围选择器: ${manifest.mappingCounts?.scopeSelectors ?? 'unknown'}`);
   }
 
   if (result.issues.length > 0) {
@@ -1555,9 +1414,7 @@ function runEnsure(context) {
     printReport('Cursor 汉化状态', verification);
     printCursorWinCoverage(verification.cursorWinCoverage);
     printDynamicCoverage(verification.dynamicCoverage);
-    printMarketplaceRemoteTranslation(
-      verification.marketplaceRemoteTranslation
-    );
+    printRuntimeStrategy(verification.runtimeStrategy);
     console.log('\n无需重新应用，当前状态已满足要求。');
     return;
   }

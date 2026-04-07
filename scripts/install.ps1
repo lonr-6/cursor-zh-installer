@@ -106,7 +106,6 @@ $resolvedInstallDir = Resolve-CursorInstallDir -WorkspaceRoot $workspaceRoot -Re
 $nodePath = Ensure-Node
 
 New-Item -ItemType Directory -Force -Path (Join-Path $workspaceRoot 'state') | Out-Null
-New-Item -ItemType Directory -Force -Path (Join-Path $workspaceRoot 'translations\cache') | Out-Null
 Ensure-RootWrapperFiles -WorkspaceRoot $workspaceRoot
 
 $toolArgs = @(
